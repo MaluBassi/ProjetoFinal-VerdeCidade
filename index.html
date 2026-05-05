@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horta Urbana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>HORTA URBANA</h1>
+            <button class="logout-btn" onclick="navigateTo('page-home')" title="Sair / Voltar">➔</button>
+        </header>
+
+        <main class="main-content">
+            
+            <section id="page-home" class="page active">
+                <div class="home-buttons">
+                    <button class="btn-large" onclick="navigateTo('page-login-adm')">LOGIN ADM</button>
+                    <button class="btn-large" onclick="navigateTo('page-login-voluntario')">LOGIN VOLUNTÁRIO</button>
+                </div>
+            </section>
+
+            <section id="page-login-adm" class="page">
+                <div class="login-box">
+                    <h2 class="login-title">LOGIN ADM</h2>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="admin@horta.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <button class="btn-large" onclick="navigateTo('page-adm-dashboard')">Entrar</button>
+                </div>
+            </section>
+
+            <section id="page-adm-dashboard" class="page">
+                <h2>Resumo do dia</h2>
+                <div class="adm-cards-top">
+                    <div class="card bg-light-green shadow-hover">Todas as hortas foram regadas :)</div>
+                    <button class="card btn-action bg-red text-white shadow-hover" onclick="toggleStatus(this, 'COLHER ALFACE')">ALERTA: Colher alface<br>Colher ou perdê-la</button>
+                    <div class="card bg-light-green shadow-hover">Novo voluntário cadastrado</div>
+                </div>
+                <div class="adm-cards-bottom">
+                    <div class="card shadow">
+                        <h3>Voluntários</h3>
+                        <ul class="list-clean mt-1">
+                            <li>- Antônio</li>
+                            <li>- Arthur</li>
+                            <li>- Beatriz</li>
+                            <li>- Caio</li>
+                            <li>- Davi</li>
+                            <li>- Breno</li>
+                            <li>- Fernanda</li>
+                            <li>- Carlos</li>
+                            <li>- Catarina</li>
+                            <li>- Cecília</li>
+                        </ul>
+                    </div>
+                    <div class="card shadow">
+                        <h3>Controle de todas as hortas</h3>
+                        <ul class="list-clean mt-1">
+                            <li><strong>Comunitária Centro</strong> - Rua das dores 167</li>
+                            <li><strong>Vale Verde</strong> - Rua Luan Santana 15</li>
+                            <li><strong>Comunitária Sul</strong> - Vila Jacaré</li>
+                            <li><strong>Oeste Urbana</strong> - Rua Marta das cruzes 56</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-login-voluntario" class="page">
+                <div class="login-box">
+                    <h2 class="login-title">LOGIN VOLUNTÁRIO</h2>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="voluntario@horta.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <button class="btn-large" onclick="navigateTo('page-voluntario-main')">Entrar</button>
+                </div>
+            </section>
+
+            <section id="page-voluntario-main" class="page">
+                <nav class="voluntario-nav">
+                    <ul>
+                        <li onclick="navigateTo('page-voluntario-painel')">•Painel</li>
+                        <li onclick="navigateTo('page-voluntario-plantio')">•Novo Plantio</li>
+                        <li onclick="navigateTo('page-voluntario-mapa')">•Mapa</li>
+                    </ul>
+                </nav>
+                <h2>Seus Canteiros</h2>
+                <div class="status-bar">
+                    Horta Atual: Comunitária Centro ➔ Horta mais próxima / <button class="btn-action bg-red text-white p-1 ml-1" onclick="toggleStatus(this, 'REGAR')">Precisa regar</button>
+                </div>
+                <div class="plant-card-container mt-2">
+                    <div class="plant-card shadow-hover">
+                        <h3>Alface Crespa</h3>
+                        <div class="plant-info-flex">
+                            <span class="arrow-down">⬇</span>
+                            <div class="plant-img-placeholder">🥬</div>
+                        </div>
+                        <p class="text-small">Plantado em: 20/05/2024</p>
+                        <p class="text-small">Previsão de Colheita: 05/07/2024</p>
+                        <button class="btn-small mt-1" onclick="confirmarRega(this)">Confirmar Rega 💧</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-voluntario-painel" class="page">
+                <nav class="voluntario-nav">
+                    <ul>
+                        <li onclick="navigateTo('page-voluntario-painel')">•Painel</li>
+                        <li onclick="navigateTo('page-voluntario-plantio')">•Novo Plantio</li>
+                        <li onclick="navigateTo('page-voluntario-mapa')">•Mapa</li>
+                    </ul>
+                </nav>
+                <h2>Seus Canteiros</h2>
+                <table class="painel-table">
+                    <thead>
+                        <tr>
+                            <th>HORTAS</th>
+                            <th>URGÊNCIA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>• Comunitária Centro</td>
+                            <td><button class="btn-action tag-red" onclick="toggleStatus(this, 'REGAR')">REGAR</button></td>
+                        </tr>
+                        <tr>
+                            <td>• Vale Verde</td>
+                            <td><button class="btn-action tag-red" onclick="toggleStatus(this, 'COLHER')">COLHER</button></td>
+                        </tr>
+                        <tr>
+                            <td>• Comunitária Sul</td>
+                            <td><button class="btn-action tag-red" onclick="toggleStatus(this, 'REGAR')">REGAR</button></td>
+                        </tr>
+                        <tr>
+                            <td>• Oeste Urbana</td>
+                            <td><button class="btn-action tag-red" onclick="toggleStatus(this, 'REGAR')">REGAR</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="page-voluntario-plantio" class="page">
+                <nav class="voluntario-nav">
+                    <ul>
+                        <li onclick="navigateTo('page-voluntario-painel')">•Painel</li>
+                        <li onclick="navigateTo('page-voluntario-plantio')">•Novo Plantio</li>
+                        <li onclick="navigateTo('page-voluntario-mapa')">•Mapa</li>
+                    </ul>
+                </nav>
+                <h2>O que está plantando?</h2>
+                <div class="plants-grid mt-2">
+                    <div class="plant-card shadow-hover">
+                        <h3>Alface Crespa</h3>
+                        <div class="plant-img-placeholder">🥬</div>
+                        <p class="text-small">Plantado em: 20/05/2024</p>
+                        <p class="text-small">Previsão: 05/07/2024</p>
+                        <button class="btn-small mt-1" onclick="confirmarRega(this)">Confirmar Rega 💧</button>
+                    </div>
+                    <div class="plant-card shadow-hover">
+                        <h3>Tomate</h3>
+                        <div class="plant-img-placeholder">🍅</div>
+                        <p class="text-small">Plantado em: 15/03/2024</p>
+                        <p class="text-small">Previsão: 01/07/2024</p>
+                        <button class="btn-small mt-1" onclick="confirmarRega(this)">Confirmar Rega 💧</button>
+                    </div>
+                    <div class="plant-card shadow-hover">
+                        <h3>Cenoura</h3>
+                        <div class="plant-img-placeholder">🥕</div>
+                        <p class="text-small">Plantado em: 30/04/2024</p>
+                        <p class="text-small">Previsão: 10/07/2024</p>
+                        <button class="btn-small mt-1" onclick="confirmarRega(this)">Confirmar Rega 💧</button>
+                    </div>
+                </div>
+                <div class="form-novo-plantio mt-2 shadow">
+                    <h3>Registrar novo plantio</h3>
+                    <input type="text" placeholder="Nome, o que está sendo plantado...">
+                    <input type="date" placeholder="Data do plantio...">
+                    <button class="btn-large mt-1" style="width: 100%; font-size: 14px;" onclick="alert('Plantio registrado com sucesso!')">Salvar Plantio</button>
+                </div>
+            </section>
+
+            <section id="page-voluntario-mapa" class="page">
+                <nav class="voluntario-nav">
+                    <ul>
+                        <li onclick="navigateTo('page-voluntario-painel')">•Painel</li>
+                        <li onclick="navigateTo('page-voluntario-plantio')">•Novo Plantio</li>
+                        <li onclick="navigateTo('page-voluntario-mapa')">•Mapa</li>
+                    </ul>
+                </nav>
+                <h2>Localizar hortas</h2>
+                <div class="map-container">
+                    <div class="map-placeholder shadow">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29570.993077755353!2d-50.89311654160492!3d-21.848800987397984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9495b452e8055bf1%3A0xcda77bb4116eb43e!2sOsvaldo%20Cruz%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1715000000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <div class="map-list shadow">
+                        <ul class="list-clean">
+                            <li class="hover-item">• Comunitária Centro</li>
+                            <li class="hover-item">• Comunitária Sul</li>
+                            <li class="hover-item">• Vale Verde</li>
+                            <li class="hover-item">• Oeste Urbana</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            © 2024 Verde Cidade - Tecnologia para o Bem Comum.
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
